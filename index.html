@@ -358,9 +358,24 @@
               <p class="font-bold text-sm sm:text-base md:text-lg text-white">
                 Experience
               </p>
-              <p class="text-primary text-2xl sm:text-3xl font-extrabold">
-                3+ Years
+              <p id="experience" class="text-primary text-2xl sm:text-3xl font-extrabold">
+                0+ Years
               </p>
+              <script>
+                const startDate = new Date("2023-11-01"); // Your starting date
+                const today = new Date();
+                
+                let years = today.getFullYear() - startDate.getFullYear();
+                
+                const anniversary = new Date(startDate);
+                anniversary.setFullYear(startDate.getFullYear() + years);
+                
+                if (today < anniversary) {
+                    years--;
+                }
+                
+                document.getElementById("experience").textContent = `${years}+ Years`;
+              </script>
             </div>
           </div>
 
